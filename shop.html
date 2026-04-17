@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | CEYLORA - Premium Ceylon Tea</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* [Include the same CSS variables and base styles from index.html] */
+        :root {
+            --color-black: #000000;
+            --color-gold: #D4AF37;
+            --color-gold-light: #E5C158;
+            --color-white: #FFFFFF;
+            --color-cream: #F8F6F0;
+            --color-gray: #333333;
+            --color-gray-light: #666666;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-lift: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-sans); background: var(--color-white); color: var(--color-gray); line-height: 1.6; }
+        h1, h2, h3 { font-family: var(--font-serif); color: var(--color-black); }
+        .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(212,175,55,0.1); }
+        .nav-container { max-width: 1400px; margin: 0 auto; padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: var(--font-serif); font-size: 1.8rem; font-weight: 600; letter-spacing: 4px; color: var(--color-black); text-decoration: none; }
+        .nav-links { display: flex; gap: 3rem; list-style: none; }
+        .nav-links a { font-size: 0.9rem; font-weight: 500; text-transform: uppercase; letter-spacing: 2px; color: var(--color-gray); text-decoration: none; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 1px; background: var(--color-gold); transition: var(--transition-smooth); }
+        .nav-links a:hover::after { width: 100%; }
+        .mobile-menu-btn { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .mobile-menu-btn span { width: 25px; height: 2px; background: var(--color-black); }
+        
+        .shop-header { background: linear-gradient(135deg, var(--color-black) 0%, #1a1a1a 100%); padding: 12rem 2rem 6rem; text-align: center; position: relative; margin-top: 0; }
+        .shop-header::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('https://kimi-web-img.moonshot.cn/img/t3.ftcdn.net/22e7fcc13d2a52d6fef3b48fbe177f435beb0a46.jpg') center/cover; opacity: 0.2; }
+        .shop-header-content { position: relative; z-index: 2; }
+        .shop-header h1 { color: var(--color-white); margin-bottom: 1rem; font-size: 3rem; }
+        .shop-header p { color: rgba(255,255,255,0.7); font-size: 1.1rem; }
+        
+        .section { padding: 6rem 2rem; max-width: 1400px; margin: 0 auto; }
+        .shop-filters { display: flex; justify-content: center; gap: 1rem; margin-bottom: 4rem; flex-wrap: wrap; }
+        .filter-btn { padding: 0.8rem 2rem; background: transparent; border: 1px solid rgba(212,175,55,0.3); color: var(--color-gray); font-family: var(--font-sans); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; cursor: pointer; transition: var(--transition-smooth); }
+        .filter-btn:hover, .filter-btn.active { background: var(--color-gold); border-color: var(--color-gold); color: var(--color-black); }
+        
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 3rem; }
+        .product-card { background: var(--color-white); border: 1px solid rgba(212,175,55,0.2); overflow: hidden; transition: var(--transition-smooth); position: relative; }
+        .product-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light), var(--color-gold)); transform: scaleX(0); transition: var(--transition-smooth); }
+        .product-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lift); border-color: var(--color-gold); }
+        .product-card:hover::before { transform: scaleX(1); }
+        .product-image { width: 100%; height: 350px; object-fit: cover; background: var(--color-cream); display: block; }
+        .product-info { padding: 2rem; }
+        .product-category { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: var(--color-gold); margin-bottom: 0.5rem; }
+        .product-name { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .product-description { font-size: 0.95rem; color: var(--color-gray-light); margin-bottom: 1.5rem; }
+        .product-meta { display: flex; justify-content: space-between; align-items: center; padding-top: 1.5rem; border-top: 1px solid rgba(212,175,55,0.2); }
+        .product-price { font-family: var(--font-serif); font-size: 1.3rem; color: var(--color-black); }
+        .product-price span { font-size: 0.85rem; color: var(--color-gray-light); display: block; font-family: var(--font-sans); margin-top: 0.25rem; }
+        .btn { display: inline-flex; align-items: center; padding: 0.8rem 1.5rem; font-family: var(--font-sans); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; border: 2px solid var(--color-black); background: transparent; color: var(--color-black); text-decoration: none; transition: var(--transition-smooth); }
+        .btn:hover { background: var(--color-black); color: var(--color-white); }
+        
+        .footer { background: var(--color-black); color: var(--color-white); padding: 6rem 2rem 2rem; margin-top: 4rem; }
+        .footer-content { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; margin-bottom: 4rem; }
+        .footer-brand .logo { color: var(--color-white); text-decoration: none; display: block; margin-bottom: 1.5rem; }
+        .footer-brand p { color: rgba(255,255,255,0.6); margin-bottom: 2rem; }
+        .social-links { display: flex; gap: 1rem; }
+        .social-links a { width: 45px; height: 45px; border: 1px solid rgba(212,175,55,0.3); display: flex; align-items: center; justify-content: center; color: var(--color-white); text-decoration: none; transition: var(--transition-smooth); }
+        .social-links a:hover { background: var(--color-gold); border-color: var(--color-gold); color: var(--color-black); }
+        .footer-links h4 { color: var(--color-gold); font-size: 1rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 2rem; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 1rem; }
+        .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; transition: var(--transition-smooth); }
+        .footer-links a:hover { color: var(--color-gold); }
+        .footer-bottom { max-width: 1400px; margin: 0 auto; padding-top: 3rem; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; color: rgba(255,255,255,0.4); font-size: 0.9rem; }
+        
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--color-white); flex-direction: column; padding: 2rem; }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: flex; }
+            .footer-content { grid-template-columns: 1fr; gap: 3rem; }
+            .shop-header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">CEYLORA</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="mobile-menu-btn" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="shop-header">
+        <div class="shop-header-content">
+            <h1>Our Collection</h1>
+            <p>Discover our full range of premium Ceylon teas</p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="shop-filters">
+            <button class="filter-btn active">All Teas</button>
+            <button class="filter-btn">Black Tea</button>
+            <button class="filter-btn">Green Tea</button>
+            <button class="filter-btn">White Tea</button>
+            <button class="filter-btn">Oolong</button>
+        </div>
+
+        <div class="products-grid">
+            <article class="product-card">
+                <img src="https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/4ccc7832d23610c1f53f0bc667d6629686533f07.jpg" alt="Imperial Golden Tips" class="product-image">
+                <div class="product-info">
+                    <p class="product-category">White Tea</p>
+                    <h3 class="product-name">Imperial Golden Tips</h3>
+                    <p class="product-description">The rarest and most delicate tea, made from unopened buds covered in golden down.</p>
+                    <div class="product-meta">
+                        <div class="product-price">LKR 12,500<span>$42.00 USD (100g)</span></div>
+                        <a href="product.html" class="btn">View Details</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <img src="https://kimi-web-img.moonshot.cn/img/i.etsystatic.com/ac21d34dc182227614ceec7bf6b549afd8f78fd8.jpg" alt="Royal Earl Grey" class="product-image">
+                <div class="product-info">
+                    <p class="product-category">Black Tea</p>
+                    <h3 class="product-name">Royal Earl Grey</h3>
+                    <p class="product-description">Premium Ceylon black tea infused with natural bergamot oil for a citrusy aroma.</p>
+                    <div class="product-meta">
+                        <div class="product-price">LKR 3,200<span>$10.75 USD (100g)</span></div>
+                        <a href="product.html" class="btn">View Details</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <img src="https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/4ccc7832d23610c1f53f0bc667d6629686533f07.jpg" alt="Highland Silver Needle" class="product-image">
+                <div class="product-info">
+                    <p class="product-category">Green Tea</p>
+                    <h3 class="product-name">Highland Silver Needle</h3>
+                    <p class="product-description">Hand-rolled green tea from the highest elevations, with a fresh, vegetal character.</p>
+                    <div class="product-meta">
+                        <div class="product-price">LKR 4,800<span>$16.00 USD (100g)</span></div>
+                        <a href="product.html" class="btn">View Details</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <img src="https://kimi-web-img.moonshot.cn/img/dcassetcdn.com/0cbd81c231bc86ab96f05804277c0c16d9121b79.jpg" alt="Nuwara Eliya Oolong" class="product-image">
+                <div class="product-info">
+                    <p class="product-category">Oolong Tea</p>
+                    <h3 class="product-name">Nuwara Eliya Oolong</h3>
+                    <p class="product-description">Semi-oxidized tea with complex floral notes and a smooth, creamy finish.</p>
+                    <div class="product-meta">
+                        <div class="product-price">LKR 5,600<span>$18.75 USD (100g)</span></div>
+                        <a href="product.html" class="btn">View Details</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.shutterstock.com/e141afc8a74f4fdf3c73e1e0cf6d0a4b52f57c6a.jpg" alt="Ceylon Breakfast Blend" class="product-image">
+                <div class="product-info">
+                    <p class="product-category">Black Tea</p>
+                    <h3 class="product-name">Ceylon Breakfast Blend</h3>
+                    <p class="product-description">Robust and full-bodied blend, perfect for morning tea with milk and sugar.</p>
+                    <div class="product-meta">
+                        <div class="product-price">LKR 2,400<span>$8.00 USD (100g)</span></div>
+                        <a href="product.html" class="btn">View Details</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <img src="https://kimi-web-img.moonshot.cn/img/i.etsystatic.com/ac21d34dc182227614ceec7bf6b549afd8f78fd8.jpg" alt="Jasmine Pearl" class="product-image">
+                <div class="product-info">
+                    <p class="product-category">Flavored Tea</p>
+                    <h3 class="product-name">Jasmine Pearl</h3>
+                    <p class="product-description">Hand-rolled pearls infused with fresh jasmine flowers for an intoxicating aroma.</p>
+                    <div class="product-meta">
+                        <div class="product-price">LKR 6,800<span>$22.75 USD (100g)</span></div>
+                        <a href="product.html" class="btn">View Details</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <img src="https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/4ccc7832d23610c1f53f0bc667d6629686533f07.jpg" alt="Uva Highland Reserve" class="product-image">
+                <div class="product-info">
+                    <p class="product-category">Black Tea</p>
+                    <h3 class="product-name">Uva Highland Reserve</h3>
+                    <p class="product-description">Single-origin tea from the Uva region, known for its distinctive seasonal quality.</p>
+                    <div class="product-meta">
+                        <div class="product-price">LKR 3,600<span>$12.00 USD (100g)</span></div>
+                        <a href="product.html" class="btn">View Details</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <img src="https://kimi-web-img.moonshot.cn/img/dcassetcdn.com/0cbd81c231bc86ab96f05804277c0c16d9121b79.jpg" alt="Masala Chai Blend" class="product-image">
+                <div class="product-info">
+                    <p class="product-category">Spiced Tea</p>
+                    <h3 class="product-name">Masala Chai Blend</h3>
+                    <p class="product-description">Traditional Ceylon black tea blended with authentic Sri Lankan spices.</p>
+                    <div class="product-meta">
+                        <div class="product-price">LKR 2,800<span>$9.35 USD (100g)</span></div>
+                        <a href="product.html" class="btn">View Details</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">CEYLORA</a>
+                <p>Premium Ceylon tea brand dedicated to bringing the finest Sri Lankan teas to discerning customers worldwide.</p>
+                <div class="social-links">
+                    <a href="#">IG</a><a href="#">FB</a><a href="#">TW</a><a href="#">PI</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="shop.html">Black Tea</a></li>
+                    <li><a href="shop.html">Green Tea</a></li>
+                    <li><a href="shop.html">White Tea</a></li>
+                    <li><a href="shop.html">Oolong Tea</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:hello@ceylora.com">hello@ceylora.com</a></li>
+                    <li><a href="tel:+94112345678">+94 11 234 5678</a></li>
+                    <li>Colombo, Sri Lanka</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 CEYLORA. All rights reserved.</p>
+            <p>Crafted with passion in Sri Lanka</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
